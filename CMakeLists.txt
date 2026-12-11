@@ -356,6 +356,12 @@ add_test(NAME dab_channels_test COMMAND dab_channels_test)
 # Link libraries
 target_compile_definitions(zerosdr PRIVATE
     ZEROSDR_VERSION="${PROJECT_VERSION}")
+
+target_compile_definitions(zerosdr PRIVATE 
+    SCREEN_WIDTH=${SCREEN_WIDTH}
+    SCREEN_HEIGHT=${SCREEN_HEIGHT}
+)
+
 target_link_libraries(zerosdr PRIVATE
     ${RTL_SDR_LIB}
     ${M_LIB}
