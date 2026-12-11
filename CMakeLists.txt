@@ -176,8 +176,8 @@ set(SOURCES
 # Executable
 add_executable(zerosdr ${SOURCES})
 
-set(SCREEN_WIDTH "1920" CACHE STRING "Default screen width")
-set(SCREEN_HEIGHT "1080" CACHE STRING "Default screen height")
+set(SCREEN_WIDTH "320" CACHE STRING "Default screen width")
+set(SCREEN_HEIGHT "170" CACHE STRING "Default screen height")
 
 # Include directories
 target_include_directories(zerosdr PRIVATE
