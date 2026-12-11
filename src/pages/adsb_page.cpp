@@ -453,7 +453,7 @@ void ADSBPage::drawVolumeToast() {
 
     const int text_w = static_cast<int>(volume_toast_.size()) * 9;
     const int w = text_w + 12;
-    const int x = (320 - w) / 2;
+    const int x = (SCREEN_WIDTH - w) / 2;
     const int y = 21;
     fb_.fillRect(x, y, w, 19, COLOR_ADSB_STATUSBAR_BG);
     fb_.drawRect(x, y, w, 19, COLOR_YELLOW);

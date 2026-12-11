@@ -281,11 +281,11 @@ void ADSBUIRenderer::renderModernAircraftList(
 
         const char* line1 = "NO AIRCRAFT";
         const int w1 = modernTextWidth(modern_label_, line1);
-        drawModernText(modern_label_, (320 - w1) / 2, 132, line1,
+        drawModernText(modern_label_, (SCREEN_WIDTH - w1) / 2, 132, line1,
                        kDimColor);
         const char* line2 = "LISTENING ON 1090 MHZ";
         const int w2 = modernTextWidth(modern_small_, line2);
-        drawModernText(modern_small_, (320 - w2) / 2, 147, line2,
+        drawModernText(modern_small_, (SCREEN_WIDTH - w2) / 2, 147, line2,
                        kDimColor);
         fb_.fillRect(sb_x, sb_top, 2, sb_h, kHair);
         return;
@@ -1449,7 +1449,7 @@ void ADSBUIRenderer::renderKeyHelp() {
     const int panel_w = 252;
     const int panel_h = 152;
     const int radius = 9;
-    const int px = (320 - panel_w) / 2;
+    const int px = (SCREEN_WIDTH - panel_w) / 2;
     const int py = (170 - panel_h) / 2;
     drawRoundedPanel(px, py, panel_w, panel_h, radius, COLOR_DIALOG_BG, 0.85f);
 
@@ -1498,7 +1498,7 @@ void ADSBUIRenderer::renderSettingsOverview(double lat, double lon,
     const int panel_w = 260;
     const int panel_h = 146;
     const int radius = 9;
-    const int px = (320 - panel_w) / 2;
+    const int px = (SCREEN_WIDTH - panel_w) / 2;
     const int py = (170 - panel_h) / 2;
     drawRoundedPanel(px, py, panel_w, panel_h, radius, COLOR_DIALOG_BG, 0.85f);
 

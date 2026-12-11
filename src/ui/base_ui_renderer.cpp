@@ -55,7 +55,7 @@ void BaseUIRenderer::drawBox(int x, int y, int w, int h, uint16_t color) {
 void BaseUIRenderer::renderDialog(const char* title, const char* message, const char* hint) {
     const int dialog_w = 280;
     const int dialog_h = 80;
-    const int dialog_x = (320 - dialog_w) / 2;
+    const int dialog_x = (SCREEN_WIDTH - dialog_w) / 2;
     const int dialog_y = 90;  // Position in waterfall area
 
     //g background

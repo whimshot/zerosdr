@@ -445,7 +445,7 @@ void RadarUIRenderer::drawCompassMarkings(int cx, int cy, int radius,
             ((float)(i * 90) - rotation_deg) * (float)M_PI / 180.0f;
         int x = cx + (int)lroundf(label_radius * sinf(screen_angle)) - 3;
         int y = cy - (int)lroundf(label_radius * cosf(screen_angle)) - 4;
-        x = std::max(2, std::min(320 - 8, x));
+        x = std::max(2, std::min(SCREEN_WIDTH - 8, x));
         y = std::max(STATUS_BAR_H + 2, std::min(170 - 9, y));
         // An enlarged scope can put a cardinal label behind the list; the
         // panel is translucent there, so skip it instead of ghosting a

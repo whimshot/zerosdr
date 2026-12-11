@@ -233,7 +233,7 @@ void SDRUIRenderer::renderStatusBar(uint32_t freq, uint32_t span, int gain, cons
     // 5. Volume bar (right-aligned) - with "VOL" label
     if (audio_enabled) {
         // Draw "VOL" text label
-        int label_x = 320 - 40 - 2 - 24;  // 24px left of volume bar (3 chars * 7px + spacing)
+        int label_x = SCREEN_WIDTH - 40 - 2 - 24;  // 24px left of volume bar (3 chars * 7px + spacing)
         int label_y = STATUSBAR_Y + 3;
         uint16_t label_color = squelch_open ? COLOR_TEXT_BRIGHT : COLOR_TEXT_DIM;
 
@@ -241,7 +241,7 @@ void SDRUIRenderer::renderStatusBar(uint32_t freq, uint32_t span, int gain, cons
 
         int bar_width = 40;   // Bar width
         int bar_height = 6;   // Bar height
-        int bar_x = 320 - bar_width - 2;  // Right-aligned with 2px margin
+        int bar_x = SCREEN_WIDTH - bar_width - 2;  // Right-aligned with 2px margin
         int bar_y = STATUSBAR_Y + 4;  // Slightly lower for better centering
 
         // Calculate filled width based on volume (0.0 - 1.0)
@@ -381,7 +381,7 @@ void SDRUIRenderer::drawFreqAxis(uint32_t center_freq, uint32_t span, int y, int
         label_x[i] = tick_x[i] - label_w[i] / 2;
         if (label_x[i] < 0) label_x[i] = 0;
         if (label_x[i] + label_w[i] > 320) {
-            label_x[i] = 320 - label_w[i];
+            label_x[i] = SCREEN_WIDTH - label_w[i];
         }
     }
 
@@ -448,7 +448,7 @@ void SDRUIRenderer::renderMemoryPanel(
     drawText(4, top + 3, "MEMORIES", COLOR_YELLOW);
     char count[16];
     snprintf(count, sizeof(count), "%d", static_cast<int>(rows.size()));
-    drawText(320 - static_cast<int>(strlen(count)) * 7 - 4, top + 3, count,
+    drawText(SCREEN_WIDTH - static_cast<int>(strlen(count)) * 7 - 4, top + 3, count,
              COLOR_TEXT_DIM);
     fb_.fillRect(0, top + 12, 320, 1, COLOR_GRID);
 
@@ -582,7 +582,7 @@ void SDRUIRenderer::renderDialog(const char* title, const char* message, const c
     // Dialog dimensions (positioned in waterfall area)
     int dialog_w = 280;
     int dialog_h = 70;  // Reduced height to fit in waterfall area
-    int dialog_x = (320 - dialog_w) / 2;  // 20
+    int dialog_x = (SCREEN_WIDTH - dialog_w) / 2;  // 20
     int dialog_y = WATERFALL_Y + (WATERFALL_H - dialog_h) / 2;  // Center in waterfall area
 
     // Draw semi-transparent overlay ONLY in waterfall area
@@ -640,7 +640,7 @@ void SDRUIRenderer::drawLogo(int x, int y) {
     const int total_width = 7 * char_w + 6 * char_spacing;  // 81 pixels
 
     // Center the logo horizontally
-    int start_x = x + (320 - total_width) / 2;
+    int start_x = x + (SCREEN_WIDTH - total_width) / 2;
     int start_y = y + 20;  // 20px from top of spectrum area for better centering
 
     // Define 9x13 bitmap font for "ZeroSDR" (larger, more elegant)

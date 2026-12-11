@@ -196,7 +196,7 @@ void FaxUIRenderer::drawHeader(const FaxView& view) {
         const int w = label_font_.textWidth(state);
         label_font_.draw(fb_, 314 - w, 14, state, color);
     } else {
-        drawSmall(320 - smallWidth(state) - 2, 5, state, color);
+        drawSmall(SCREEN_WIDTH - smallWidth(state) - 2, 5, state, color);
     }
 }
 
@@ -342,7 +342,7 @@ void FaxUIRenderer::drawSpectrum(int y, int h, const FaxView& view) {
     std::snprintf(buf, sizeof(buf), "-%.0fk", (view.span_hz / 2) / 1000.0);
     drawSmall(2, y + h - 9, buf, pal_.dim);
     std::snprintf(buf, sizeof(buf), "+%.0fk", (view.span_hz / 2) / 1000.0);
-    drawSmall(320 - smallWidth(buf) - 2, y + h - 9, buf, pal_.dim);
+    drawSmall(SCREEN_WIDTH - smallWidth(buf) - 2, y + h - 9, buf, pal_.dim);
     std::snprintf(buf, sizeof(buf), "%.0f", static_cast<double>(hi));
     drawSmall(2, y + 1, buf, pal_.dim);
 }
@@ -387,7 +387,7 @@ void FaxUIRenderer::drawChart(int y, int h, const FaxView& view) {
                          static_cast<float>(h) / static_cast<float>(height));
         dst_w = std::max(1, static_cast<int>(width * scale));
         dst_h = std::max(1, static_cast<int>(height * scale));
-        ox = (320 - dst_w) / 2;
+        ox = (SCREEN_WIDTH - dst_w) / 2;
         oy = y + (h - dst_h) / 2;
     } else {
         // Keep the full 320-pixel line width at all times. Once the chart is
@@ -598,9 +598,9 @@ void FaxUIRenderer::renderDialog(const char* title, const char* message,
     fb_.fillRect(20, 60, 280, 52, pal_.panel);
     fb_.drawRect(20, 60, 280, 52, pal_.text);
     const int title_w = static_cast<int>(std::strlen(title)) * 9;
-    drawText((320 - title_w) / 2, 66, title, pal_.accent);
+    drawText((SCREEN_WIDTH - title_w) / 2, 66, title, pal_.accent);
     const int message_w = static_cast<int>(std::strlen(message)) * 7;
-    drawSmall((320 - message_w) / 2, 88, message, pal_.text);
+    drawSmall((SCREEN_WIDTH - message_w) / 2, 88, message, pal_.text);
     const int hint_w = static_cast<int>(std::strlen(hint)) * 7;
-    drawSmall((320 - hint_w) / 2, 100, hint, pal_.dim);
+    drawSmall((SCREEN_WIDTH - hint_w) / 2, 100, hint, pal_.dim);
 }

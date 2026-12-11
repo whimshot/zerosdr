@@ -38,7 +38,7 @@ public:
     }
 
 private:
-    static constexpr int kWidth = 320;
+    static constexpr int kWidth = SCREEN_WIDTH;
     // Spectrum section (graph + axis) is 3/5 of the 156 px content area,
     // the waterfall is the remaining 2/5.
     static constexpr int kSpectrumH = 92;

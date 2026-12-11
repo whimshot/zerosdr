@@ -221,7 +221,7 @@ void AcarsUIRenderer::renderList(
     char status[48];
     std::snprintf(status, sizeof(status), "%llu MSG  %.1f/M",
                   static_cast<unsigned long long>(total), rate * 60.0f);
-    drawTitle(320 - titleWidth(status) - 2, 15, status, kDim);
+    drawTitle(SCREEN_WIDTH - titleWidth(status) - 2, 15, status, kDim);
 
     drawHeader(2, 30, "TIME", kDim);
     drawHeader(42, 30, "FLIGHT", kDim);
@@ -233,10 +233,10 @@ void AcarsUIRenderer::renderList(
 
     if (messages.empty()) {
         const char* waiting = running ? "WAITING FOR ACARS" : "ACARS NOT RUNNING";
-        drawSmall((320 - smallWidth(waiting)) / 2, 74, waiting,
+        drawSmall((SCREEN_WIDTH - smallWidth(waiting)) / 2, 74, waiting,
                   running ? kAccent : kRed);
         if (!error.empty()) {
-            drawSmall((320 - smallWidth(error.c_str())) / 2, 88,
+            drawSmall((SCREEN_WIDTH - smallWidth(error.c_str())) / 2, 88,
                       error.c_str(), kRed);
         }
         std::string channel_line = "CH";
@@ -245,9 +245,9 @@ void AcarsUIRenderer::renderList(
             std::snprintf(part, sizeof(part), "  %.3f", channel);
             channel_line += part;
         }
-        drawSmall((320 - smallWidth(channel_line.c_str())) / 2, 104,
+        drawSmall((SCREEN_WIDTH - smallWidth(channel_line.c_str())) / 2, 104,
                   channel_line.c_str(), kDim);
-        drawSmall((320 - smallWidth("R RESTART   TAB PAGES")) / 2, 124,
+        drawSmall((SCREEN_WIDTH - smallWidth("R RESTART   TAB PAGES")) / 2, 124,
                   "R RESTART   TAB PAGES", kDim);
     } else {
         const int count = static_cast<int>(messages.size());
@@ -366,7 +366,7 @@ void AcarsUIRenderer::renderList(
     }
     drawSmall(2, 158, footer, kDim);
     const char* hint = messages.empty() ? "H HELP" : "ENT DETAIL  H HELP";
-    drawSmall(320 - smallWidth(hint) - 2, 158, hint, kDim);
+    drawSmall(SCREEN_WIDTH - smallWidth(hint) - 2, 158, hint, kDim);
 }
 
 namespace {
@@ -391,7 +391,7 @@ void AcarsUIRenderer::renderDetail(const acars::Message& message,
     char right[40];
     std::snprintf(right, sizeof(right), "%s  %.3f", label.c_str(),
                   message.freq_mhz);
-    drawTitle(320 - titleWidth(right) - 2, 15, right, kText);
+    drawTitle(SCREEN_WIDTH - titleWidth(right) - 2, 15, right, kText);
 
     const std::string meaning = acars::labelDescription(message.label);
     const acars::Decoded decoded = acars::decodeText(message);
@@ -530,7 +530,7 @@ void AcarsUIRenderer::renderDetail(const acars::Message& message,
 
     if (!meaning.empty()) put(2, meaning_y, meaning.c_str(), kAccent);
     put(2, meta_y, meta, kDim);
-    put(320 - smallWidth(meta2) - 2, meta_y, meta2, kDim);
+    put(SCREEN_WIDTH - smallWidth(meta2) - 2, meta_y, meta2, kDim);
     put(2, meta3_y, meta3, kDim);
 
     if (has_block) {
@@ -587,12 +587,12 @@ void AcarsUIRenderer::renderDetail(const acars::Message& message,
 
     drawSmall(2, 160, "UP/DN SCROLL  L/R MSG  I/O ZOOM  H", kDim);
     if (has_map && scroll < max_scroll) {
-        drawSmall(320 - smallWidth("v MAP") - 2, 160, "v MAP", kDim);
+        drawSmall(SCREEN_WIDTH - smallWidth("v MAP") - 2, 160, "v MAP", kDim);
     } else if (scroll > 0) {
         char pct[8];
         std::snprintf(pct, sizeof(pct), "%d%%",
                       max_scroll ? scroll * 100 / max_scroll : 100);
-        drawSmall(320 - smallWidth(pct) - 2, 160, pct, kDim);
+        drawSmall(SCREEN_WIDTH - smallWidth(pct) - 2, 160, pct, kDim);
     }
 }
 
@@ -646,9 +646,9 @@ void AcarsUIRenderer::renderDialog(const char* title, const char* message,
     fb_.drawRect(20, 56, 280, 60, 0xFFFF);
     fb_.drawRect(21, 57, 278, 58, 0xFFFF);
     const int title_width = static_cast<int>(std::strlen(title)) * 8;
-    drawText((320 - title_width) / 2, 64, title, kAccent);
+    drawText((SCREEN_WIDTH - title_width) / 2, 64, title, kAccent);
     const int message_width = static_cast<int>(std::strlen(message)) * 7;
-    drawSmall((320 - message_width) / 2, 88, message, kText);
+    drawSmall((SCREEN_WIDTH - message_width) / 2, 88, message, kText);
     const int hint_width = static_cast<int>(std::strlen(hint)) * 7;
-    drawSmall((320 - hint_width) / 2, 102, hint, kDim);
+    drawSmall((SCREEN_WIDTH - hint_width) / 2, 102, hint, kDim);
 }

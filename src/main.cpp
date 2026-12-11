@@ -160,7 +160,7 @@ int main(int argc, char* argv[]) {
         // Draw empty spectrum area with grid
         for (int i = 1; i <= 3; i++) {
             int grid_y = SPECTRUM_Y + (i * SPECTRUM_H) / 4;
-            for (int gx = 0; gx < 320; gx += 4) {
+            for (int gx = 0; gx < SCREEN_WIDTH; gx += 4) {
                 fb.drawPixel(gx, grid_y, COLOR_GRID);
                 fb.drawPixel(gx + 1, grid_y, COLOR_GRID);
             }

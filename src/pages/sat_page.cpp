@@ -1448,8 +1448,8 @@ void SatPage::renderSky() {
 void SatPage::updateLrptWaterfall() {
     if (fft_magnitude_.size() < 16) return;
     constexpr int kWfH = 24;
-    if (lrpt_wf_.size() != static_cast<size_t>(320 * kWfH)) {
-        lrpt_wf_.assign(static_cast<size_t>(320 * kWfH), 0);
+    if (lrpt_wf_.size() != static_cast<size_t>(SCREEN_WIDTH * kWfH)) {
+        lrpt_wf_.assign(static_cast<size_t>(SCREEN_WIDTH * kWfH), 0);
     }
     const int bins = static_cast<int>(fft_magnitude_.size());
     float low = fft_magnitude_[0];
@@ -1463,7 +1463,7 @@ void SatPage::updateLrptWaterfall() {
     const float range = std::max(1.0f, wf_ceiling_ - wf_floor_);
 
     std::memmove(&lrpt_wf_[320], &lrpt_wf_[0],
-                 static_cast<size_t>(320 * (kWfH - 1)) * sizeof(uint16_t));
+                 static_cast<size_t>(SCREEN_WIDTH * (kWfH - 1)) * sizeof(uint16_t));
     for (int x = 0; x < 320; ++x) {
         int idx = x * bins / 320;
         idx = std::max(0, std::min(bins - 1, idx));
@@ -1516,7 +1516,7 @@ void SatPage::renderLrptSpectrum() {
         fb_.drawPixel(160, y, COLOR_TEXT_DIM);
     }
     drawText(3, kTop + 2, "-144k", COLOR_TEXT_DIM);
-    drawText(320 - 3 - 5 * 7, kTop + 2, "+144k", COLOR_TEXT_DIM);
+    drawText(SCREEN_WIDTH - 3 - 5 * 7, kTop + 2, "+144k", COLOR_TEXT_DIM);
     char freq[24];
     formatMhz(nominal_hz_, freq, sizeof(freq));
     drawText(160 - static_cast<int>(std::strlen(freq)) * 7 / 2,
