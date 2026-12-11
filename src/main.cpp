@@ -170,7 +170,7 @@ int main(int argc, char* argv[]) {
         sdr_ui.drawLogo(0, SPECTRUM_Y);
 
         // Draw red center frequency indicator
-        int center_x = 320 / 2;
+        int center_x = SCREEN_WIDTH / 2;
         for (int cy = SPECTRUM_Y; cy < SPECTRUM_Y + SPECTRUM_H; cy++) {
             fb.drawPixel(center_x, cy, COLOR_RED);
         }
