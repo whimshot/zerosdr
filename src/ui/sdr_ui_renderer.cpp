@@ -442,7 +442,7 @@ void SDRUIRenderer::setMemoryMarks(const std::vector<uint32_t>& freqs,
 void SDRUIRenderer::renderMemoryPanel(
     const std::vector<SdrMemoryView>& rows, int selected, bool confirm_delete) {
     const int top = WATERFALL_Y;
-    fb_.fillRect(0, top, 320, 170 - top, COLOR_BG_DARK);
+    fb_.fillRect(0, top, 320, SCREEN_HEIGHT - top, COLOR_BG_DARK);
     fb_.fillRect(0, top, 320, 1, COLOR_GRID);
 
     drawText(4, top + 3, "MEMORIES", COLOR_YELLOW);

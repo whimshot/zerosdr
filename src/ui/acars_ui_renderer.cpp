@@ -605,7 +605,7 @@ void AcarsUIRenderer::drawDetailMap(Framebuffer& fb, MapBackground* map,
     constexpr int kTop = 21;
     constexpr int kBottom = 150;
     std::vector<uint16_t> top(static_cast<size_t>(kTop) * 320);
-    std::vector<uint16_t> bottom(static_cast<size_t>(170 - kBottom) * 320);
+    std::vector<uint16_t> bottom(static_cast<size_t>(SCREEN_HEIGHT - kBottom) * 320);
     std::memcpy(top.data(), fb.pixels(), top.size() * sizeof(uint16_t));
     std::memcpy(bottom.data(),
                 fb.pixels() + static_cast<size_t>(kBottom) * 320,

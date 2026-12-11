@@ -694,7 +694,7 @@ void SpectrumPage::drawHelpOverlay() {
     constexpr int panel_w = 252;
     constexpr int panel_h = 158;
     const int px = (kWidth - panel_w) / 2;
-    const int py = (170 - panel_h) / 2;
+    const int py = (SCREEN_HEIGHT - panel_h) / 2;
 
     if (ui::retro()) {
         fb_.fillRect(0, 0, kWidth, 170, kPaper);
@@ -1078,7 +1078,7 @@ void SpectrumPage::onVolumeChanged(int percent) {
 
 void SpectrumPage::drawStatusBar() {
     if (ui::retro()) {
-        fb_.fillRect(0, kStatusY, kWidth, 170 - kStatusY, kInk);
+        fb_.fillRect(0, kStatusY, kWidth, SCREEN_HEIGHT - kStatusY, kInk);
     } else {
         // 70% transparent (alpha 0.3) so the page/waterfall behind the bar
         // shows through instead of a solid strip.

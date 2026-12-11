@@ -1450,7 +1450,7 @@ void ADSBUIRenderer::renderKeyHelp() {
     const int panel_h = 152;
     const int radius = 9;
     const int px = (SCREEN_WIDTH - panel_w) / 2;
-    const int py = (170 - panel_h) / 2;
+    const int py = (SCREEN_HEIGHT - panel_h) / 2;
     drawRoundedPanel(px, py, panel_w, panel_h, radius, COLOR_DIALOG_BG, 0.85f);
 
     drawSmallText(px + 12, py + 9, "KEYS", COLOR_YELLOW);
@@ -1499,7 +1499,7 @@ void ADSBUIRenderer::renderSettingsOverview(double lat, double lon,
     const int panel_h = 146;
     const int radius = 9;
     const int px = (SCREEN_WIDTH - panel_w) / 2;
-    const int py = (170 - panel_h) / 2;
+    const int py = (SCREEN_HEIGHT - panel_h) / 2;
     drawRoundedPanel(px, py, panel_w, panel_h, radius, COLOR_DIALOG_BG, 0.85f);
 
     drawSmallText(px + 12, py + 9, "SETTINGS", COLOR_YELLOW);

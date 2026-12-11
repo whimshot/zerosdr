@@ -1134,7 +1134,7 @@ void SatPage::renderSky() {
         int y = kPlotCy - static_cast<int>(std::lround(
                     std::cos(rad) * label_radius)) - 4;
         x = std::max(2, std::min(144, x));
-        y = std::max(22, std::min(170 - 9, y));
+        y = std::max(22, std::min(SCREEN_HEIGHT - 9, y));
         drawText(x, y, kCardinals[i], label);
     }
 

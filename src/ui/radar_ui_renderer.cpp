@@ -127,7 +127,7 @@ void RadarUIRenderer::renderRadarDisplay(const std::vector<AircraftState>& aircr
     // not glare on the small panel). It fades with the list so a zoomed
     // scope can show through the bottom-left corner too.
     if (panel_alpha >= 0.999f) {
-        fb_.fillRect(0, CALLSIGN_BOX_Y, LIST_W, 170 - CALLSIGN_BOX_Y,
+        fb_.fillRect(0, CALLSIGN_BOX_Y, LIST_W, SCREEN_HEIGHT - CALLSIGN_BOX_Y,
                      theme_.panel_strip);
     } else {
         for (int y = CALLSIGN_BOX_Y; y < 170; ++y) {
@@ -446,7 +446,7 @@ void RadarUIRenderer::drawCompassMarkings(int cx, int cy, int radius,
         int x = cx + (int)lroundf(label_radius * sinf(screen_angle)) - 3;
         int y = cy - (int)lroundf(label_radius * cosf(screen_angle)) - 4;
         x = std::max(2, std::min(SCREEN_WIDTH - 8, x));
-        y = std::max(STATUS_BAR_H + 2, std::min(170 - 9, y));
+        y = std::max(STATUS_BAR_H + 2, std::min(SCREEN_HEIGHT - 9, y));
         // An enlarged scope can put a cardinal label behind the list; the
         // panel is translucent there, so skip it instead of ghosting a
         // stray "W" between the aircraft rows.
