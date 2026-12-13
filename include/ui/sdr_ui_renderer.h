@@ -8,11 +8,11 @@
 // Layout constants (320x170 display)
 static const int SPECTRUM_Y  = 0;
 static const int SPECTRUM_H  = SCREEN_HEIGHT / 3;
-static const int FREQAXIS_Y  = 65;
-static const int FREQAXIS_H  = 12;
-static const int WATERFALL_Y = 77;
-static const int WATERFALL_H = 79;
-static const int STATUSBAR_Y = 156;
+static const int FREQAXIS_Y  = SPECTRUM_H;
+static const int FREQAXIS_H  = SCREEN_HEIGHT / 14;
+static const int WATERFALL_Y = SPECTRUM_H + FREQAXIS_Y;
+static const int WATERFALL_H = SCREEN_HEIGHT / 3;
+static const int STATUSBAR_Y = SCREEN_HEIGHT - 14;
 static const int STATUSBAR_H = 14;
 
 /**
