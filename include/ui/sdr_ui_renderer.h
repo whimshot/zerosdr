@@ -7,7 +7,7 @@
 
 // Layout constants (320x170 display)
 static const int SPECTRUM_Y  = 0;
-static const int SPECTRUM_H  = 65;
+static const int SPECTRUM_H  = SCREEN_HEIGHT / 3;
 static const int FREQAXIS_Y  = 65;
 static const int FREQAXIS_H  = 12;
 static const int WATERFALL_Y = 77;
